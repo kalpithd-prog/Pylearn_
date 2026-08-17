@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PyLearn - a beginner-friendly website to learn Python programming.">
+<meta name="theme-color" content="#07111f">
+<title>PyLearn — Learn Python</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#07111f;color:#f5f7fa;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:#07111ff5;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #24354a}
+.logo{font-size:25px;font-weight:bold}.logo span,.section-title span{color:#ffd43b}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:#ffd43b}
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:space-between;padding:65px 8%;background:radial-gradient(circle at 80% 30%,#183b5c,transparent 35%),radial-gradient(circle at 20% 80%,#392d4e,transparent 30%)}
+.hero-text{max-width:680px}.hero h1{font-size:clamp(48px,8vw,82px);line-height:1.05;margin-bottom:18px}.hero h1 span{color:#ffd43b}
+.hero p{font-size:20px;color:#b9c6d4;margin-bottom:28px}
+.btn{display:inline-block;background:#ffd43b;color:#111;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px}
+.btn.dark{background:#17263a;color:#fff;border:1px solid #334960}.python-logo{font-size:170px}
+section{padding:75px 8%}.section-title{text-align:center;font-size:38px;margin-bottom:40px}
+.about{max-width:900px;margin:auto;text-align:center;color:#c1ccd8;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#101e2f;border:1px solid #243a52;padding:23px;border-radius:18px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#ffd43b}.card h3{color:#ffd43b;margin-bottom:8px}.card p{color:#b7c3d0}
+.search{width:100%;max-width:600px;display:block;margin:0 auto 30px;padding:14px 18px;border-radius:30px;border:1px solid #38516b;background:#0c1928;color:#fff;font-size:16px;outline:none}
+.code-box{max-width:850px;margin:auto;background:#020812;border:1px solid #26384d;border-radius:15px;padding:24px;overflow:auto}
+pre{color:#d9e7f5;font-size:15px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.video{background:#101e2f;border-radius:18px;overflow:hidden;border:1px solid #263b52}
+.video iframe{width:100%;height:200px;border:0}.video-content{padding:18px}.video-content p{color:#b7c3d0}
+.quiz{max-width:700px;margin:auto;background:#101e2f;padding:28px;border-radius:18px;border:1px solid #263b52}
+.quiz button{display:block;width:100%;margin:10px 0;padding:12px;border-radius:10px;border:1px solid #38516b;background:#16283d;color:#fff;cursor:pointer}
+#result{margin-top:18px;font-weight:bold}
+footer{text-align:center;padding:32px;background:#030914;color:#9eabba}
+@media(max-width:750px){nav{display:none}.hero{text-align:center;flex-direction:column}.python-logo{font-size:100px;margin-top:35px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🐍 <span>Py</span>Learn</div>
+<nav><a href="#home">Home</a><a href="#learn">Learn</a><a href="#examples">Examples</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a></nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<h1>Learn <span>Python</span></h1>
+<p>A beginner-friendly journey from your first Python program to useful programming projects.</p>
+<a class="btn" href="#learn">Start Learning 🚀</a>
+<a class="btn dark" href="#videos">Watch Videos 🎥</a>
+</div>
+<div class="python-logo">🐍</div>
+</section>
+
+<section>
+<h2 class="section-title">Welcome to <span>PyLearn</span></h2>
+<p class="about">Learn Python step by step through concepts, examples, videos and quizzes. Python is useful for automation, web development, data science, artificial intelligence and many other projects.</p>
+</section>
+
+<section id="learn">
+<h2 class="section-title">Python <span>Learning Path</span></h2>
+<input class="search" id="search" placeholder="🔍 Search a Python topic..." onkeyup="searchTopics()">
+<div class="cards" id="topics">
+<div class="card"><h3>01. Introduction</h3><p>What Python is and where it is used.</p></div>
+<div class="card"><h3>02. Variables</h3><p>Store information and understand basic data types.</p></div>
+<div class="card"><h3>03. Operators</h3><p>Arithmetic, comparison and logical operators.</p></div>
+<div class="card"><h3>04. Conditions</h3><p>Use if, elif and else to make decisions.</p></div>
+<div class="card"><h3>05. Loops</h3><p>Repeat tasks with for and while loops.</p></div>
+<div class="card"><h3>06. Functions</h3><p>Create reusable blocks of code.</p></div>
+<div class="card"><h3>07. Lists</h3><p>Store and manipulate collections of values.</p></div>
+<div class="card"><h3>08. Tuples & Sets</h3><p>Understand immutable sequences and unique collections.</p></div>
+<div class="card"><h3>09. Dictionaries</h3><p>Store information using key-value pairs.</p></div>
+<div class="card"><h3>10. Strings</h3><p>Work with text, slicing and formatting.</p></div>
+<div class="card"><h3>11. Files</h3><p>Read and write files with Python.</p></div>
+<div class="card"><h3>12. Exceptions</h3><p>Handle errors using try and except.</p></div>
+<div class="card"><h3>13. OOP</h3><p>Learn classes, objects and inheritance.</p></div>
+<div class="card"><h3>14. Modules</h3><p>Organize programs and use libraries.</p></div>
+<div class="card"><h3>15. Advanced Python</h3><p>Explore generators, decorators and comprehensions.</p></div>
+<div class="card"><h3>16. Projects</h3><p>Build calculators, games and useful tools.</p></div>
+</div>
+</section>
+
+<section id="examples">
+<h2 class="section-title">Python <span>Code Example</span></h2>
+<div class="code-box"><pre># My first Python program
+name = input("What is your name? ")
+print("Hello", name)
+print("Welcome to Python!")
+
+age = int(input("How old are you? "))
+if age >= 13:
+    print("Keep exploring Python!")
+else:
+    print("Keep learning and have fun!")</pre></div>
+</section>
+
+<section>
+<h2 class="section-title">Why Learn <span>Python?</span></h2>
+<div class="cards">
+<div class="card"><h3>🤖 AI</h3><p>Python is widely used for artificial intelligence and machine learning.</p></div>
+<div class="card"><h3>🌐 Web Development</h3><p>Python can be used to create web applications.</p></div>
+<div class="card"><h3>📊 Data Science</h3><p>Python has powerful tools for working with data.</p></div>
+<div class="card"><h3>🛠️ Projects</h3><p>Build games, calculators, automation tools and more.</p></div>
+</div>
+</section>
+
+<section id="videos">
+<h2 class="section-title">Learn With <span>Videos 🎥</span></h2>
+<p class="about" style="margin-bottom:25px">These embedded playlists are external YouTube content. If a playlist changes or becomes unavailable, replace its YouTube playlist ID in this file.</p>
+<div class="videos">
+<div class="video"><iframe src="https://www.youtube.com/embed/videoseries?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU" title="Python beginner playlist" loading="lazy" allowfullscreen></iframe><div class="video-content"><h3>Python Beginner Course</h3><p>Start learning Python from the basics.</p></div></div>
+<div class="video"><iframe src="https://www.youtube.com/embed/videoseries?list=PLillGF-RfqbbJYRaNqeUzAb7QY-IqbkKx" title="Python programming playlist" loading="lazy" allowfullscreen></iframe><div class="video-content"><h3>Python Programming</h3><p>Practice programming concepts step by step.</p></div></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2 class="section-title">Test Your <span>Knowledge 🧠</span></h2>
+<div class="quiz">
+<h3>Which function displays output in Python?</h3>
+<button onclick="answer(false)">display("Hello")</button>
+<button onclick="answer(true)">print("Hello")</button>
+<button onclick="answer(false)">echo("Hello")</button>
+<button onclick="answer(false)">say("Hello")</button>
+<div id="result"></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Useful <span>Resources</span></h2>
+<div class="cards">
+<div class="card"><h3>📖 Official Documentation</h3><p>Read the official Python documentation.</p><a class="btn" href="https://docs.python.org/3/" target="_blank" rel="noopener">Open Docs</a></div>
+<div class="card"><h3>🚀 Practice</h3><p>The best way to learn programming is to write programs yourself.</p></div>
+<div class="card"><h3>💡 Build Projects</h3><p>After learning the basics, start creating your own projects.</p></div>
+</div>
+</section>
+
+<footer>Made with ❤️ for learning Python<br><strong>PyLearn</strong> — Learn. Code. Create.</footer>
+
+<script>
+function searchTopics(){
+ const input=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll("#topics .card").forEach(card=>{
+   card.style.display=card.innerText.toLowerCase().includes(input)?"block":"none";
+ });
+}
+function answer(correct){
+ const r=document.getElementById("result");
+ r.textContent=correct?"🎉 Correct! print() displays output in Python.":"❌ Not quite. Try again!";
+ r.style.color=correct?"#7CFF8A":"#ff7676";
+}
+</script>
+</body>
+</html>
